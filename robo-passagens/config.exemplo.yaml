@@ -1,0 +1,53 @@
+# Copie este arquivo para config.yaml e ajuste.
+# Exemplo: Brasil → Japão no 2º semestre de 2027, chegando em Tóquio e voltando por outra cidade da Ásia.
+# Preços por pessoa, classe econômica (Google Flights).
+
+nome_viagem: Japão 2027     # aparece no assunto do e-mail
+
+janela:
+  inicio: 2027-07-01        # primeira data de ida considerada
+  fim: 2027-12-10           # última data de ida
+  dias_viagem: 20           # ida no dia D, volta no dia D+19
+  dias_venda: 330           # companhias vendem até ~330 dias à frente; além disso não busca
+
+# Códigos IATA. Código de cidade pega todos os aeroportos dela (SAO = GRU+CGH+VCP, RIO = GIG+SDU).
+origem_principal: SAO       # buscada todo dia, em todas as semanas
+origens_rodizio:            # 2 por dia, em rodízio (deixe vazio [] para buscar só a principal)
+  - RIO
+  - POA
+  - BSB
+  - CNF
+
+destino: TYO                # Tóquio (Haneda + Narita)
+
+# "Volta por outra cidade": cidades de onde sair de volta para o Brasil.
+# lowcost: true  = o robô soma um voo low-cost destino→cidade 2 dias antes da volta (stopover de 2 dias)
+# lowcost: false = trecho por terra, por sua conta (ex.: Tóquio→Osaka de trem)
+# Para não usar, deixe:  saidas: {}
+saidas:
+  OSA: {lowcost: false}
+  HKG: {lowcost: true}
+  SEL: {lowcost: true}
+  TPE: {lowcost: true}
+  BKK: {lowcost: true}
+
+multidestino: true          # tenta o bilhete único "vai por um lugar, volta por outro" (ver Limites no README)
+top_datas: 2                # quantas datas mais baratas recebem a busca de volta por outra cidade
+passageiros: 1
+
+# Faixas de preço por pessoa (ida e volta, longo curso) para a etiqueta do e-mail.
+# Pesquise promoções recentes da sua rota para calibrar; estes valores são do Brasil–Japão em 2026.
+metas:
+  excelente: 5900
+  bom: 6500
+  normal: 7800
+
+moeda: {sigla: BRL, simbolo: "R$"}
+
+email:
+  para:
+    - voce@exemplo.com      # troque pelo(s) seu(s) e-mail(s)
+  nome_remetente: Robô de passagens
+
+# link_extra: https://...   # opcional: um link no rodapé do e-mail (ex.: sua planilha ou doc da viagem)
+# nomes: {MEX: Cidade do México}   # opcional: nomes de cidades que não estão na lista do código
